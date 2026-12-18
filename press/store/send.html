@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title>
+<script>
+// Hands the screenshots in this folder to App Store Connect when it embeds this page (its CSP blocks fetching them itself).
+const files = new URLSearchParams(location.search).get('f').split(',');
+Promise.all(files.map(f => fetch(f).then(r => r.arrayBuffer()).then(buf => ({ name: f, buf }))))
+  .then(list => parent.postMessage({ dhilalShots: list }, 'https://appstoreconnect.apple.com'));
+</script>
